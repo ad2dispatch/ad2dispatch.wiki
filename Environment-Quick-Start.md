@@ -4,29 +4,28 @@
 
 ## Set up project
 
-```git clone https://github.com/ad2dispatch/ad2dispatch.git
-cd ad2dispatch
-pip3 install --user virtualenv
-virtualenv -p python3 venv
-source venv/bin/activate
-pip install -r ad2dispatch/requirements.txt
+```
+$ git clone https://github.com/ad2dispatch/ad2dispatch.git
+$ cd ad2dispatch
+$ pip3 install --user virtualenv
+$ virtualenv -p python3 venv
+(venv) $ source venv/bin/activate
+(venv) $ pip install -r ad2dispatch/requirements.txt
 ```
 
-At this point you will need to set up a local MySQL instance, or MySQL Docker, or something and modify your env_setup.sh
-
-## Initialize Project
+## Setup mysql docker container
 
 ```
-source venv/bin/activate
-source env_setup.sh
-python manage.py migrate
-python manage.py createsuperuser
+(venv) $ docker build . -t ad2dispatch_db:latest
+(venv) $ docker run --rm -d -v $(pwd)/mysql:/var/lib/mysql -p 127.0.0.1:3306:3306 ad2dispatch_db # May take a minute to init container after creation
 ```
 
-## Access Project
+### Setup the django environment
 
 ```
-source venv/bin/activate
-source env_setup.sh
-python manage.py runserver
+(venv) $ python manage.py migrate # create database schema for app
+(venv) $ python manage.py loaddata seed # seed the database with basic data
+(venv) $ python manage.py runserver
 ```
+
+At this point you should be able to access the project on http://localhost:8000
